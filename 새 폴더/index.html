@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>수능 공부 스케줄</title>
+<style>
+    body {
+        font-family: Arial;
+        background: #f4f4f4;
+        text-align: center;
+        padding: 30px;
+    }
+    .box {
+        background: white;
+        padding: 20px;
+        border-radius: 10px;
+        max-width: 500px;
+        margin: auto;
+    }
+    input, button {
+        width: 100%;
+        padding: 10px;
+        margin-top: 10px;
+    }
+    button {
+        background: #333;
+        color: white;
+        border: none;
+        cursor: pointer;
+    }
+    .result {
+        margin-top: 20px;
+        font-size: 18px;
+    }
+</style>
+</head>
+<body>
+
+<div class="box">
+    <h2>📚 수능 공부 시간표</h2>
+
+    <input type="number" id="days" placeholder="남은 일수 (예: 100)">
+    <input type="number" id="hours" placeholder="하루 공부 시간 (예: 10)">
+
+    <button onclick="makePlan()">만들기</button>
+
+    <div class="result" id="result"></div>
+</div>
+
+<script>
+function makePlan() {
+    const days = document.getElementById("days").value;
+    const hours = document.getElementById("hours").value;
+
+    if (!days || !hours) {
+        alert("값을 입력해주세요!");
+        return;
+    }
+
+    // 간단 비율
+    const plan = {
+        "수학": hours * 0.35,
+        "국어": hours * 0.2,
+        "영어": hours * 0.15,
+        "탐구1": hours * 0.15,
+        "탐구2": hours * 0.15
+    };
+
+    let html = `<h3>하루 공부 시간</h3>`;
+
+    for (let sub in plan) {
+        html += `${sub}: ${plan[sub].toFixed(1)}시간<br>`;
+    }
+
+    html += `<hr>총 ${days}일 동안 반복하세요`;
+
+    document.getElementById("result").innerHTML = html;
+}
+</script>
+
+</body>
+</html>
